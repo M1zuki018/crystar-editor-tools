@@ -1,0 +1,19 @@
+{
+    "name": "CryStar.EditorTools.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:cb209792dcf62f74b9d1e8a33c0b1a20",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
