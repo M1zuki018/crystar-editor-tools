@@ -17,12 +17,24 @@ namespace CryStar.Editor
         static HierarchyHighlighter()
         {
             LoadHighlightRules();
+#if UNITY_6000_7_OR_NEWER
+            EditorApplication.hierarchyWindowItemByEntityIdOnGUI += OnHierarchyGUI;
+#else
             EditorApplication.hierarchyWindowItemOnGUI += OnHierarchyGUI;
+#endif
         }
 
+#if UNITY_6000_7_OR_NEWER
+        private static void OnHierarchyGUI(EntityId entityId, Rect selectionRect)
+#else
         private static void OnHierarchyGUI(int instanceID, Rect selectionRect)
+#endif
         {
+#if UNITY_6000_7_OR_NEWER
+            GameObject obj = EditorUtility.EntityIdToObject(entityId) as GameObject;
+#else
             GameObject obj = EditorUtility.InstanceIDToObject(instanceID) as GameObject;
+#endif
             if (obj == null) return;
 
             // 設定されたルールをチェック
